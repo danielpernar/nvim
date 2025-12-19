@@ -1,6 +1,7 @@
 vim.g.mapleader = " "
-local function map(mode, lhs, rhs)
-        vim.keymap.set(mode, lhs, rhs, { silent = true })
+local function map(mode, lhs, rhs, opts)
+    opts = opts or { silent = true }
+    vim.api.nvim_set_keymap(mode, lhs, rhs, opts)
 end
 
 
@@ -21,6 +22,9 @@ map("i", "<M-BS>", "<C-w>");
 -- Turn off search-highlighting after pressing Esc
 map("n", "<Esc>", "<cmd>nohlsearch<CR>");
 
+-- Rename variable
+map("n", "<leader>r", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+
 ------------------------- PLUGIN SETTINGS -------------------------
 -- Neotree
 map("n", "<leader>e", "<CMD>Neotree toggle<CR>")
@@ -28,3 +32,11 @@ map("n", "<leader>e", "<CMD>Neotree toggle<CR>")
 -- ToggleTerm
 map("n", "<C-'\'>", "<CMD>ToggleTerm toggle")
 
+-- Telescope
+map('n', '<leader>sf', "<CMD>lua require('telescope.builtin').find_files()<CR>")
+map('n', '<leader>sg', "<CMD>lua require('telescope.builtin').live_grep()<CR>")
+map('n', '<leader>sb', "<CMD>lua require('telescope.builtin').buffers()<CR>")
+map('n', '<leader>sh', "<CMD>lua require('telescope.builtin').help_tags()<CR>")
+vim.keymap.set('n', '<leader>sp', function()
+    require('telescope.builtin').grep_string({ search = vim.fn.input("Grep > ") })
+end, { noremap = true, silent = true })
