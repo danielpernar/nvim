@@ -40,3 +40,6 @@ map('n', '<leader>sh', "<CMD>lua require('telescope.builtin').help_tags()<CR>")
 vim.keymap.set('n', '<leader>sp', function()
     require('telescope.builtin').grep_string({ search = vim.fn.input("Grep > ") })
 end, { noremap = true, silent = true })
+
+-- Undotree
+-- map("n", "<leader>u", "<CMD>UndotreeToggle<CR>")
