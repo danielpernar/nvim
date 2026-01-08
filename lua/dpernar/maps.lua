@@ -30,7 +30,8 @@ map("n", "<leader>r", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 map("n", "<leader>e", "<CMD>Neotree toggle<CR>")
 
 -- ToggleTerm
-map("n", "<C-'\'>", "<CMD>ToggleTerm toggle")
+map("n", "<C-\\>", "<CMD>ToggleTerm toggle<CR>")
+map("t", "<C-\\>", [[<C-\><C-n><CMD>ToggleTerm toggle<CR>]])
 
 -- Telescope
 map('n', '<leader>sf', "<CMD>lua require('telescope.builtin').find_files()<CR>")
