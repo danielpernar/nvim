@@ -44,3 +44,6 @@ end, { noremap = true, silent = true })
 
 -- Undotree
 -- map("n", "<leader>u", "<CMD>UndotreeToggle<CR>")
+
+-- Show diagnostics in a floating window
+-- vim.keymap.set('n', 'cd', vim.diagnostic.open_float, { desc = "Show diagnostic error messages" })
